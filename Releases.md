@@ -1,8 +1,16 @@
 # Release Notes 
-## v0.8.1（2018-09-27）
+## v0.82(2018-09-28)
+[arkcontrol_v0.82-alpa.tar.gz](http://mirror.cloud-ark.com/public_package/release/arkcontrol.tar.gz)
+
+### 新特性
+
+### BugFix
+
+
+## v0.81（2018-09-27）
 
 ### 下载
-[arkcontrol_v0.8.1-alpa.tar.gz](http://mirror.cloud-ark.com/public_package/release/arkcontrol.tar.gz)
+[arkcontrol_v0.81-alpa.tar.gz](http://mirror.cloud-ark.com/public_package/release/arkcontrol.20180926.tar.gz)
 
 ### 新特性
 - 录入
