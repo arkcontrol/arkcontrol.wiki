@@ -18,3 +18,7 @@ root或者其他免密sudo的账号都可以
 
 ### 主机录入时遇到创建路径失败的问题
 修改下  /etc/sudoers 文件,注释掉 Defaults requiretty 这行即可
+
+### init system properties failed
+init system properties failed, exit status 255, source="es/step.go:41"
+在download/monitor/conf/ini_sys_properties.sh 手动执行以下这个sh，查看shell的输出结果，一般会提示unkown key，有可能是因为之前写入了脏数据，将不正确的key清除即可。
