@@ -1,10 +1,13 @@
-# Release Notes
-## v0.8.1  
+# Release Notes 
+## v0.8.1（2018-09-27）
+
+### 下载
+[arkcontrol_v0.8.1-alpa.tar.gz](http://mirror.cloud-ark.com/public_package/release/arkcontrol.tar.gz)
 
 ### 新特性
-- 录入中心
+- 录入
   * 支持主机录入、录入列表展示
-- 部署中心
+- 部署
   * 支持MySQL模板参数配置、MySQL自动化部署
   * 支持部署列表展示
 - 主机管理
@@ -17,13 +20,10 @@
   * 支持MySQL巡检
   * 支持主机巡检
 - 备份
-  * 支持MySQl备份、详情展示
-- 还原
-  * 支持MySQL还原、还原详情展示
+  * 支持MySQL备份、详情展示
 - 用户管理
   * 支持用户信息增删改查
 - 产品规划
   * 产品规划列表
 
-### 下载
-[arkcontrol_v0.8.1-alpa.tar.gz](http://mirror.cloud-ark.com/public_package/release/arkcontrol.tar.gz)
+### BugFix
