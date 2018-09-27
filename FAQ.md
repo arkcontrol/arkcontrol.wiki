@@ -29,3 +29,6 @@ init system properties failed, exit status 255, source="es/step.go:41"
 
 ### 安装mysql的rpm时依赖libaio.so.1,有的需要手动安装一下
 yum install -y libaio.so.1
+
+### 备份任务没有运行
+确保备份机器与要备份实例不在同一台机器上(避免机器挂掉无法恢复时,备份集也丢掉)
