@@ -9,3 +9,6 @@
 ```
  ./nginx-1.8.0/nginx_conf/sbin/nginx -p ./nginx-1.8.0/nginx_conf/ -s stop
 ```
+
+### 主机录入时遇到创建路径失败的问题
+修改下  /etc/sudoers 文件,注释掉 Defaults requiretty 这行即可
