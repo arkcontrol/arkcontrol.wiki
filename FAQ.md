@@ -39,6 +39,7 @@ yum install -y libaio.so.1
 
 ### Arkcontrol手动关闭和启动
 #### 关闭:
+
 1. 关闭 acme-server
 ps -ef | grep acme-server
 kill -9  acme-server的PID
@@ -47,7 +48,9 @@ kill -9  acme-server的PID
 ./nginx-1.8.0/nginx_conf/sbin/nginx -p ./nginx-1.8.0/nginx_conf/ -s stop
 3. 停止配置库(端口根据用户设置调整)
 sudo /etc/init.d/mysql.server -P 3306 stop
+
 #### 启动
+
 1. 启动配置库(端口根据用户设置调整)
 sudo /etc/init.d/mysql.server -P 3306 start
 2. 启动acme-server
