@@ -2,10 +2,6 @@
 ## v0.82(2018-09-28)
 [arkcontrol_v0.82-alpa.tar.gz](http://mirror.cloud-ark.com/public_package/release/arkcontrol.tar.gz)
 
-### 新特性
-- 支持内网网段不为10、192、172开头的ip
-
-
 ### BugFix
 - ES安装：修复重复安装时，没有判断data文件夹是否存在的bug
 - ES版本判断：修复比较字符串的bug，改为大小版本判断
