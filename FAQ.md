@@ -55,6 +55,16 @@ kill -9  acme-server的PID
 ```
 sudo /etc/init.d/mysql.server -P 3306 stop
 ```
+4. 停止ES
+```
+# 到配置的Agent安装路径下的elasticsearch/es-5.6.9,执行
+./stop.sh 
+```
+5. 停止grafana
+```
+# 到配置的Agent安装路径下的grafana-5.2.1,执行
+./stop.sh 
+```
 #### 启动
 
 1. 启动配置库(端口根据用户设置调整)
@@ -71,4 +81,14 @@ sudo /etc/init.d/mysql.server -P 3306 start
 进入 arkcontrol 目录(解压arkcontrol.tar.gz的目录)下
 ```
 ./nginx-1.8.0/nginx_conf/sbin/nginx -p ./nginx-1.8.0/nginx_conf/
+```
+4. 启动ES
+```
+# 到配置的Agent安装路径下的elasticsearch/es-5.6.9,执行
+./start.sh 
+```
+5. 启动grafana
+```
+# 到配置的Agent安装路径下的grafana-5.2.1,执行
+./start.sh
 ```
