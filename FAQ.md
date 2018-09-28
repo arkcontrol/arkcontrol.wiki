@@ -46,8 +46,9 @@ ps -ef | grep acme-server
 kill -9  acme-server的PID
 ```
 2. 关闭nginx
-进入 arkcontrol 目录(解压arkcontrol.tar.gz的目录)下
+
 ```
+#进入 arkcontrol 目录(解压arkcontrol.tar.gz的目录)下
 ./nginx-1.8.0/nginx_conf/sbin/nginx -p ./nginx-1.8.0/nginx_conf/ -s stop
 ```
 3. 停止配置库(端口根据用户设置调整)
@@ -61,8 +62,9 @@ sudo /etc/init.d/mysql.server -P 3306 stop
 sudo /etc/init.d/mysql.server -P 3306 start
 ```
 2. 启动acme-server
-到arkcontrol/download目录下,后台运行acme-server
+
 ```
+#到arkcontrol/download目录下,后台运行acme-server
 ./acme-server &
 ```
 3. 启动nginx
