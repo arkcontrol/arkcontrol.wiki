@@ -46,7 +46,6 @@ ps -ef | grep acme-server
 kill -9  acme-server的PID
 ```
 2. 关闭nginx
-
 进入 arkcontrol 目录(解压arkcontrol.tar.gz的目录)下
 ```
 ./nginx-1.8.0/nginx_conf/sbin/nginx -p ./nginx-1.8.0/nginx_conf/ -s stop
