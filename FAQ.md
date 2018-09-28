@@ -36,3 +36,23 @@ init system properties failed, exit status 255, source="es/step.go:41"
 
 ### 安装mysql的rpm时依赖libaio.so.1,有的需要手动安装一下
 yum install -y libaio.so.1
+
+### Arkcontrol手动关闭和启动
+#### 关闭:
+1. 关闭 acme-server
+ps -ef | grep acme-server
+kill -9  acme-server的PID
+2. 关闭nginx
+进入 arkcontrol 目录(解压arkcontrol.tar.gz的目录)下
+./nginx-1.8.0/nginx_conf/sbin/nginx -p ./nginx-1.8.0/nginx_conf/ -s stop
+3. 停止配置库(端口根据用户设置调整)
+sudo /etc/init.d/mysql.server -P 3306 stop
+#### 启动
+1. 启动配置库(端口根据用户设置调整)
+sudo /etc/init.d/mysql.server -P 3306 start
+2. 启动acme-server
+到arkcontrol/download目录下,后台运行acme-server
+./acme-server &
+3. 启动nginx
+进入 arkcontrol 目录(解压arkcontrol.tar.gz的目录)下
+./nginx-1.8.0/nginx_conf/sbin/nginx -p ./nginx-1.8.0/nginx_conf/
