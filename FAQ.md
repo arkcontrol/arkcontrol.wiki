@@ -96,6 +96,22 @@ sudo /etc/init.d/mysql.server -P 3306 start
 # 到配置的Agent安装路径下的grafana-5.2.1,执行
 ./start.sh
 ```
+### agent起停
+我们通过在录入机器端运行agent程序采集机器和MySQL实例信息，以及进行备份还原操作（录入后自动开启），每台机器上都会运行一个agent程序
+```
+# 查看screen的agent_screen是否存在
+screen -ls 
+# 如果存在agent_screen则进入
+screen -r agent_screen
+# 如果不存在则创建
+screen -S agent_screen
+# 启动agent进程
+进入agent_deploy
+./bin/arkagent -ip=配置库IP -port=配置库端口 -user=配置库用户名 -pass=配置库密码
+# 退出screen session
+Ctrl+A+D
+```
+
 
 ### MySQL实例信息提示无权限访问
 MySQL实例信息是主机录入时部署的agent采集，agent使用的用户名为部署服务时设置的远程账号，并且我们的web直接获取MySQL实例信息也是使用这个账号，因此需要在MySQL实例上对 127.0.0.1 和 web服务机器ip 两个ip授权。我们进行备份还原以及监控操作都是通过这个账号来完成，而且后期的权限管理，SQL审核等功能都会使用这个账号，所以此账号需要数据库的所有权限。
