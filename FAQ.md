@@ -37,7 +37,7 @@ init system properties failed, exit status 255, source="es/step.go:41"
 ### 安装mysql的rpm时依赖libaio.so.1,有的需要手动安装一下
 yum install -y libaio.so.1
 
-### Arkcontrol手动关闭和启动
+### (import)Arkcontrol手动关闭和启动
 #### 关闭:
 
 1. 关闭 acme-server
