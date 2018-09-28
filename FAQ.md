@@ -121,6 +121,6 @@ grant all privileges on *.* to '远程账号用户名'@'web服务IP' identified 
 ```
 ### 主机录入时，提示yum安装 xxx 失败
 在目的尝试手动执行 yum install xxx
-如果成功，但是录入时报错，请联系客服
+如果成功，但是录入时报错，请联系客服；
 如果失败，则根据自身情况，添加下centos的base yum源，
-或者在自己部署的yum源里添加对应的安装包
+或者在自己部署的yum源里添加对应的安装包；
