@@ -92,3 +92,10 @@ sudo /etc/init.d/mysql.server -P 3306 start
 # 到配置的Agent安装路径下的grafana-5.2.1,执行
 ./start.sh
 ```
+
+### MySQL实例信息提示无权限访问
+MySQL实例信息是主机录入时部署的agent采集，agent使用的用户名为部署服务时设置的远程账号，并且我们的web直接获取MySQL实例信息也是使用这个账号，因此需要在MySQL实例上对 127.0.0.1 和 web服务机器ip 两个ip授权。我们进行备份还原以及监控操作都是通过这个账号来完成，而且后期的权限管理，SQL审核等功能都会使用这个账号，所以此账号需要数据库的所有权限。
+```
+grant all privileges on *.* to '远程账号用户名'@'127.0.0.1' identified by '远程账号密码' with grant option;
+grant all privileges on *.* to '远程账号用户名'@'web服务IP' identified by '远程账号密码' with grant option;
+```
