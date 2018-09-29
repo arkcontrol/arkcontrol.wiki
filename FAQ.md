@@ -127,3 +127,7 @@ grant all privileges on *.* to '远程账号用户名'@'web服务IP' identified 
 如果成功，但是录入时报错，请联系客服；
 如果失败，则根据自身情况，添加下centos的base yum源，
 或者在自己部署的yum源里添加对应的安装包；
+
+### MySQL部署等提示内存,磁盘资源不足时
+可以更换更高配置的机器
+也可以直接修改arkmate.agent_common_config里的name的deploy相关配置项
