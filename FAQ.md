@@ -130,4 +130,7 @@ grant all privileges on *.* to '远程账号用户名'@'web服务IP' identified 
 
 ### MySQL部署等提示内存,磁盘资源不足时
 可以更换更高配置的机器
-也可以直接修改arkmate.agent_common_config里的name的deploy相关配置项
+也可以直接修改arkmate.agent_common_config里的name的deploy相关配置项,注意数字不能加引号
+
+### MySQL部署时一直卡顿没有反应
+登陆目的机器ps -ef | grep arkagent 查看是否agent进程还在运行,如果没有则按照上面方法启动,如果启动不成功,请联系客服
