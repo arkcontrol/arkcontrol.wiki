@@ -139,5 +139,6 @@ grant all privileges on *.* to '远程账号用户名'@'web服务IP' identified 
 使用新的agent部署包
 
 wget http://mirror.cloud-ark.com/public_package/release/agent_deploy.tar.gz
+
 替换arkcontrol/download下的agent_deploy.tar.gz
 重新录入即可
