@@ -134,3 +134,9 @@ grant all privileges on *.* to '远程账号用户名'@'web服务IP' identified 
 
 ### MySQL部署时一直卡顿没有反应
 登陆目的机器ps -ef | grep arkagent 查看是否agent进程还在运行,如果没有则按照上面方法启动,如果启动不成功,请联系客服
+
+### 录入Centos6时报错  安装perl-Digest-MD5出错(暂时解决方案,节后更新版本)
+使用新的agent部署包
+wget http://mirror.cloud-ark.com/public_package/release/agent_deploy.tar.gz
+替换arkcontrol/download下的agent_deploy.tar.gz
+重新录入即可
