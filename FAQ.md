@@ -142,3 +142,6 @@ wget http://mirror.cloud-ark.com/public_package/release/agent_deploy.tar.gz
 
 替换arkcontrol/download下的agent_deploy.tar.gz
 重新录入即可
+
+### 实例状态显示为 无访问权限
+需要对用户设置的 远程账号(配置库中arkmate.init_mate_conf的agent_uer) 授权,需要对127.0.0.1以及web服务ip两个ip授权
