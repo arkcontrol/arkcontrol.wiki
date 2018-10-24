@@ -2,6 +2,9 @@
 
 ## v1.0.0-rc-community
 
+### 下载
+[arkcontrol_v1.0.0-rc-community.tar.gz](http://mirror.cloud-ark.com/public_package/release/v1.0-community/arkcontrol-v1.0.0-rc-community-linux-x86_64.tar.gz)
+
 ### 新特性
 - 新增机器配置、用户交互参数检查 
 - 支持部署Arkcontrol时指定安装目录
@@ -30,7 +33,7 @@
 - 修复MySQL/Elasticsearch/Grafana等僵尸进程存在时导致软件已安装的误报
 
 ## v0.82(2018-09-28)
-[arkcontrol_v0.82-alpa.tar.gz](http://mirror.cloud-ark.com/public_package/release/arkcontrol.tar.gz)
+[arkcontrol_v0.82-alpa.tar.gz](http://mirror.cloud-ark.com/public_package/release/v0.82-community/arkcontrol.tar.gz)
 
 ### BugFix
 - ES安装：修复重复安装时，没有判断data文件夹是否存在的bug
@@ -42,7 +45,7 @@
 ## v0.81（2018-09-27）
 
 ### 下载
-[arkcontrol_v0.81-alpa.tar.gz](http://mirror.cloud-ark.com/public_package/release/arkcontrol.20180926.tar.gz)
+[arkcontrol_v0.81-alpa.tar.gz](http://mirror.cloud-ark.com/public_package/release/v0.81-community/arkcontrol.tar.gz)
 
 ### 新特性
 - 录入
