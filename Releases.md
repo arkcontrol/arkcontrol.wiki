@@ -3,7 +3,7 @@
 ## v1.0.0-rc-community
 
 ### 下载
-[arkcontrol_v1.0.0-rc-community.tar.gz](http://mirror.cloud-ark.com/public_package/release/v1.0.0-community)
+[arkcontrol_v1.0.0-rc-community.tar.gz](http://mirror.cloud-ark.com/public_package/release/v1.0.0-community/arkcontrol-v1.0.0-rc-community-linux-x86_64.tar.gz)
 
 ### 新特性
 - 新增机器配置、用户交互参数检查 
