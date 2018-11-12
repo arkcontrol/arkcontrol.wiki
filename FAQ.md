@@ -162,7 +162,11 @@ wget http://mirror.cloud-ark.com/public_package/release/agent_deploy.tar.gz
 2. 手动yum install deploy.yaml需要的依赖包，根据日志输出，则还需要安装 perl-Digest-MD5* 、perl-Time-HiRes 、perl-DBD-MySQL ，  方法是  yum install -y 依赖包名
 3. 大部分原因是由于perl-Digest-MD5* 安装失败，可以 rpm -ivh --force {你指定的安装目录}/agent_deploy/package/centos7/rpm/perl-Digest-MD5-2.39-1.el6.rf.x86_64.rpm 进行安装。
 4. 手动安装yum源之后，编辑deploy.yaml,删除yums模块，注意留下pt_version.  编辑后的deploy.yaml文件内容如下：
-package_url: http://mirror.cloud-ark.com:80/public_package/release </br>
-dependency:</br>
-  pt_version: percona-toolkit-3.0.4 </br>
+
+package_url: http://mirror.cloud-ark.com:80/public_package/release </br> 
+
+dependency:</br> 
+  
+  pt_version: percona-toolkit-3.0.4 </br> 
+
 5. 重新部署arkcontrol即可。
