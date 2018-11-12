@@ -145,3 +145,24 @@ wget http://mirror.cloud-ark.com/public_package/release/agent_deploy.tar.gz
 
 ### 实例状态显示为 无访问权限
 需要对用户设置的 远程账号(配置库中arkmate.init_mate_conf的agent_uer) 授权,需要对127.0.0.1以及web服务ip两个ip授权
+
+### 产品部署时循环安装Yum依赖
+大部分循环依赖是日志输出是：
+- 开始安装Yum依赖...
+- numactl安装成功
+- libaio安装成功
+- rysnc安装成功
+- screen安装成功
+-libaio-devel安装成功
+- 开始安装Yum依赖...
+
+这是因为机器配置的Yum源中执行 yum install -y perl-Digest-MD5* 报错后出现Bug，导致循环安装Yum依赖。
+解决方法：
+1. 查看部署目录(deploy_server同级目录)下的 deploy.yaml
+2. 手动yum install deploy.yaml需要的依赖包，根据日志输出，则还需要安装 perl-Digest-MD5* 、perl-Time-HiRes 、perl-DBD-MySQL ，  方法是  yum install -y 依赖包名
+3. 大部分原因是由于perl-Digest-MD5* 安装失败，可以 rpm -ivh --force {你指定的安装目录}/agent_deploy/package/centos7/rpm/perl-Digest-MD5-2.39-1.el6.rf.x86_64.rpm 进行安装。
+4. 手动安装yum源之后，编辑deploy.yaml,删除yums模块，注意留下pt_version.  编辑后的deploy.yaml文件内容如下：
+package_url: http://mirror.cloud-ark.com:80/public_package/release
+dependency:
+  pt_version: percona-toolkit-3.0.4
+5. 重新部署arkcontrol即可。
