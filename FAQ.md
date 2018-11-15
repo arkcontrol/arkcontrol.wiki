@@ -39,7 +39,7 @@ root或者其他免密sudo的账号都可以
 
 ### init system properties failed
 init system properties failed, exit status 255, source="es/step.go:41"
-在download/monitor/conf/ini_sys_properties.sh 手动执行以下这个sh，查看shell的输出结果，一般会提示unkown key，是因为文件之前就存在脏数据，将不正确的key注释掉即可。
+在download/monitor/conf/ini_sys_properties.sh 手动执行以下这个sh，查看shell的输出结果，一般会提示unkown key，是因为文件（/etc/sysctl.conf）之前就存在脏数据，将不正确的key注释掉即可。
 
 ### 安装mysql的rpm时依赖libaio.so.1,有的需要手动安装一下
 yum install -y libaio.so.1
