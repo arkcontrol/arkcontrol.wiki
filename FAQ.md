@@ -170,3 +170,7 @@ dependency:</br>
   pt_version: percona-toolkit-3.0.4 </br> 
 
 5. 重新部署arkcontrol即可。
+
+### 录入主机安装依赖包冲突,例如percona-xtrabackup-24-2.4.9-1.el6.x86_64.rpm
+1. 卸载已装版本： yum -y  remove  percona-xtrabackup  使用table键自动补齐，例如为 yum -y  remove  percona-xtrabackup-24.x86_64
+2. 重新录入或手动安装 rpm -ivh --force %/agent_deploy/package/centos7/rpm/percona-xtrabackup-24-2.4.9-1.el6.x86_64.rpm
