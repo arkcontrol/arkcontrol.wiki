@@ -1,5 +1,45 @@
 # Release Notes 
 
+## v1.4.0-beta-community
+[arkcontrol_v1.4.0-rc-community.tar.gz](http://mirror.cloud-ark.com/public_package/arkcontrol/v1.4.0-community/arkcontrol-v1.4.0-beta-community-linux-x86_64.tar.gz)
+
+### SQL管控
+- 支持语法检查
+- 支持SQL审核
+- 支持自定义审核流程
+- 支持SQL执行
+- 支持间隔执行
+- 支持OSC改表及相关参数动态修改，改表进度查询，触发终止
+- 支持SQL回滚
+
+### 用户管理
+- 新增用户和群组管理
+- 优化界面信息展示
+
+### 权限管理
+- 支持按模块划分权限
+- 支持用户级别的策略管理
+- 支持群组级别的策略管理
+
+### 系统部署
+- 新增Arkcontrol web模块升级功能，可选择覆盖或重新制定安装目录，升级时请选择已有数据库，部署程序会自动升级数据库，暂不支持agent自动升级。
+- 监控模块不再强制安装，避免监控安装失败导致Arkcontrol无法启动
+- 修复Arkcontrol安装时，yum安装失败无限循环的bug,
+- 修复远程用户账号设置为root时会导致部署失败的bug
+
+### 数据同步
+- 同步列表新增同步任务状态列,以及任务启动/停止操作
+- 新增Arkgate Cluster集群部署功能
+
+### Agent
+- 修复MySQL实例信息采集主从状态不准确的bug
+- 采集上传Agent版本消息,并在主机列表提示当前Agent是否与Server版本相匹配
+
+
+## v1.0.1-rc-community
+[arkcontrol_v1.0.1-rc-community.tar.gz](http://mirror.cloud-ark.com/public_package/release/v1.0.1-community/arkcontrol-v1.0.1-rc-community-linux-x86_64.tar.gz)
+- 修复在Centos6.X上MySQL rpm安装失败的问题
+
 ## v1.0.0-rc-community
 
 ### 下载
