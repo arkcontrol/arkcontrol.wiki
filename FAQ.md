@@ -7,6 +7,11 @@
 ### 尽量使用Chrome浏览器
 目前前端开发测试仅在Chrome上进行，不保证兼容所有浏览器
 
+### arkit支持审核阿里云的rds时，需要修改三张表的ip字段，sql语句如下：
+`alter table `arkit`.`arkit_check_order` change column `ip` `ip` varchar(300) not null default '';`
+`alter table `arkit`.`arkit_record` change column `ip` `ip` varchar(300) not null default '';`
+`alter table `arkit`.`arkit_srcdb_cnf` change column `ip` `ip` varchar(300) not null default '';`
+
 ### 部署页面90端口无法访问
 - 检查是否是云主机  
 是否是在云主机上搭建，本地访问云主机的话，需要用公网ip访问（注：产品使用中录入同一网段主机时，填写云主机的内网ip）
