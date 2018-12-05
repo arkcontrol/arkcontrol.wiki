@@ -181,3 +181,8 @@ dependency:</br>
 ### 录入主机安装依赖包冲突,例如percona-xtrabackup-24-2.4.9-1.el6.x86_64.rpm
 1. 卸载已装版本： yum -y  remove  percona-xtrabackup  使用table键自动补齐，例如为 yum -y  remove  percona-xtrabackup-24.x86_64
 2. 重新录入或手动安装 rpm -ivh --force %/agent_deploy/package/centos7/rpm/percona-xtrabackup-24-2.4.9-1.el6.x86_64.rpm
+
+### Arkcontrol 巡检没有数据
+查看 arkmate.ark_inspection 中有没有数据,如果没有
+可能是因为新录入机器上MySQL实例没有对agent授权(使用配置库中arkmate.init_mate_conf中的agent_user授权  grant all privileges on *.* to 'agent_user的user'@'%' identified by 'agent_pass的密码' with grant option;)授权后一般要等到第二天才会有数据,巡检间隔为24h, 也可以修改arkmate.agent_common_config中name为inspection行的config列,其中interval为间隔秒数
+如果有数据则,查看web服务里的Arkcontrol/acme-server/acme_server.log日志查看具体原因,很可能是sql_mode需要去掉only_full_group_by
