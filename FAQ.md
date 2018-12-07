@@ -64,6 +64,8 @@ ip:90无法访问时，尝试关闭防火墙。
 root或者其他免密sudo的账号都可以
 
 ### 11. 主机录入时遇到创建路径失败的问题
+确保录入的ssh用户具有免密的sudo权限
+
 修改下  /etc/sudoers 文件,注释掉 Defaults requiretty 这行即可
 
 ### 12. init system properties failed
