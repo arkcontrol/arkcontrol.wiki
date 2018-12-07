@@ -214,16 +214,23 @@ dependency:</br>
 ### 安装arkit插件出错ERROR 1126 (HY000): Can't open shared library '/usr/lib64/mysql/plugin/arkit.so
 arkit 是基于MySQL5.7.20编译生成,因此必须安装在MySQL5.7.20中,升级配置库为MySQL5.7.20即可:
 1. 登陆配置库查看basedir后,关闭配置库
+
 show variables like 'basedir'; #查看配置库basedir,例如 /data/ark/arkdb/multi/3306/private/
+
 shutdown; # 关闭配置库
 
 2. 安装ark-mysql57-5.7.20-1.el6.x86_64.rpm
+
 cd Arkcontrol/package
+
 tar -zxvf agent_deploy.tar.gz
+
 rpm -ivh Arkcontrol/package/agent_deploy/package/centos7/rpm/ark-mysql57-5.7.20-1.el6.x86_64.rpm (如果报错冲突rpm -qa | grep ark 查看冲突包, rpm -e 包名, 卸载后重新安装即可)
 
 3. 替换执行文件
+
 cp -fr /opt/ark/arkdb/cellar/mysql57 basedir(例如/data/ark/arkdb/multi/3306/private/)
 
 4. 启动mysql(根据实例端口调整路径)
+
 nohup arkdb/3306/private/bin/mysqld_safe --defaults-file=arkdb/3306/etc/my.cnf &
