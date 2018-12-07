@@ -4,10 +4,10 @@
 - Centos6.X
 - Centos7.X
 
-### 尽量使用Chrome浏览器
+### 1. 尽量使用Chrome浏览器
 目前前端开发测试仅在Chrome上进行，不保证兼容所有浏览器
 
-### (important) v1.4.0-beta版本，由于配置库中缺失slowlog_comment数据库，影响慢查询功能
+### 2. (important) v1.4.0-beta版本，由于配置库中缺失slowlog_comment数据库，影响慢查询功能
 
 对于新安装的v1.4.0-beta版本，可能Arkcontrol的配置数据库中，缺失slowlog_comment数据库，导致慢查询功能受到影响。具体修复方式如下：
 
@@ -29,51 +29,51 @@ CREATE TABLE `checksum_comment` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
-### (important) v1.4.0-beta版本的出现问题，arkit支持审核阿里云的rds时，需要修改三张表的ip字段，sql语句如下：
+### 3. (important) v1.4.0-beta版本的出现问题，arkit支持审核阿里云的rds时，需要修改三张表的ip字段，sql语句如下：
 ```
 alter table arkit.arkit_check_order change column ip ip varchar(300) not null default '';
 alter table arkit.arkit_record change column ip ip varchar(300) not null default '';
 alter table arkit.arkit_srcdb_cnf change column ip ip varchar(300) not null default '';
 ```
 
-### 部署页面90端口无法访问
+### 4. 部署页面90端口无法访问
 - 检查是否是云主机  
 是否是在云主机上搭建，本地访问云主机的话，需要用公网ip访问（注：产品使用中录入同一网段主机时，填写云主机的内网ip）
 - 判断防火墙是否关闭
 
-### ES版本支持
+### 5. ES版本支持
 如果采用已有的ES，目前只支持5.X，不支持最新的6.X
 
-### (important)部署执行路径
+### 6. (important)部署执行路径
 不要在用户目录下执行部署程序。  
 因为ES默认采用ark用户安装，有可能因为ark用户没有目录的权限导致ES启动失败。建议在一个所有用户都有rx权限的目录下执行安装部署。
 
-### (important)备份任务没有运行
+### 7. (important)备份任务没有运行
 确保备份机器与要备份实例不在同一台机器上(避免机器挂掉无法恢复时,备份集也丢掉)
 
-### 关闭防火墙
+### 8. 关闭防火墙
 ip:90无法访问时，尝试关闭防火墙。  
 并在本机尝试telnet ip 90，查看服务是否正常
 
-### 重新部署时端口被占用的问题
+### 9. 重新部署时端口被占用的问题
 在deploy-server目录下执行
 ```
  ./nginx-1.8.0/nginx_conf/sbin/nginx -p ./nginx-1.8.0/nginx_conf/ -s stop
 ```
-### 主机录入ssh账号权限问题
+### 10. 主机录入ssh账号权限问题
 root或者其他免密sudo的账号都可以
 
-### 主机录入时遇到创建路径失败的问题
+### 11. 主机录入时遇到创建路径失败的问题
 修改下  /etc/sudoers 文件,注释掉 Defaults requiretty 这行即可
 
-### init system properties failed
+### 12. init system properties failed
 init system properties failed, exit status 255, source="es/step.go:41"
 在download/monitor/conf/ini_sys_properties.sh 手动执行以下这个sh，查看shell的输出结果，一般会提示unkown key，是因为文件（/etc/sysctl.conf）之前就存在脏数据，将不正确的key注释掉即可。
 
-### 安装mysql的rpm时依赖libaio.so.1,有的需要手动安装一下
+### 13. 安装mysql的rpm时依赖libaio.so.1,有的需要手动安装一下
 yum install -y libaio.so.1
 
-### (important)Arkcontrol手动关闭和启动
+### 14. (important)Arkcontrol手动关闭和启动
 #### 关闭:
 
 1. 关闭 acme-server
@@ -128,7 +128,7 @@ sudo /etc/init.d/mysql.server -P 3306 start
 # 到配置的Agent安装路径下的grafana-5.2.1,执行
 ./start.sh
 ```
-### agent起停
+### 15. agent起停
 我们通过在录入机器端运行agent程序采集机器和MySQL实例信息，以及进行备份还原操作（录入后自动开启），每台机器上都会运行一个agent程序
 ```
 # 查看screen的agent_screen是否存在
@@ -145,26 +145,26 @@ Ctrl+A+D
 ```
 
 
-### MySQL实例信息提示无权限访问
+### 16. MySQL实例信息提示无权限访问
 MySQL实例信息是主机录入时部署的agent采集，agent使用的用户名为部署服务时设置的远程账号，并且我们的web直接获取MySQL实例信息也是使用这个账号，因此需要在MySQL实例上对 127.0.0.1 和 web服务机器ip 两个ip授权。我们进行备份还原以及监控操作都是通过这个账号来完成，而且后期的权限管理，SQL审核等功能都会使用这个账号，所以此账号需要数据库的所有权限。
 ```
 grant all privileges on *.* to '远程账号用户名'@'127.0.0.1' identified by '远程账号密码' with grant option;
 grant all privileges on *.* to '远程账号用户名'@'web服务IP' identified by '远程账号密码' with grant option;
 ```
-### 主机录入时，提示yum安装 xxx 失败
+### 17. 主机录入时，提示yum安装 xxx 失败
 在目的尝试手动执行 yum install xxx
 如果成功，但是录入时报错，请联系客服；
 如果失败，则根据自身情况，添加下centos的base yum源，
 或者在自己部署的yum源里添加对应的安装包；
 
-### MySQL部署等提示内存,磁盘资源不足时
+### 18. MySQL部署等提示内存,磁盘资源不足时
 可以更换更高配置的机器
 也可以直接修改arkmate.agent_common_config里的name的deploy相关配置项,注意数字不能加引号
 
-### MySQL部署时一直卡顿没有反应
+### 19. MySQL部署时一直卡顿没有反应
 登陆目的机器ps -ef | grep arkagent 查看是否agent进程还在运行,如果没有则按照上面方法启动,如果启动不成功,请联系客服
 
-### 录入Centos6时报错  安装perl-Digest-MD5出错(暂时解决方案,节后更新版本)
+### 20. 录入Centos6时报错  安装perl-Digest-MD5出错(暂时解决方案,节后更新版本)
 使用新的agent部署包
 
 wget http://mirror.cloud-ark.com/public_package/release/agent_deploy.tar.gz
@@ -172,10 +172,10 @@ wget http://mirror.cloud-ark.com/public_package/release/agent_deploy.tar.gz
 替换arkcontrol/download下的agent_deploy.tar.gz
 重新录入即可
 
-### 实例状态显示为 无访问权限
+### 21. 实例状态显示为 无访问权限
 需要对用户设置的 远程账号(配置库中arkmate.init_mate_conf的agent_uer) 授权,需要对127.0.0.1以及web服务ip两个ip授权
 
-### 产品部署时循环安装Yum依赖
+### 22. 产品部署时循环安装Yum依赖
 大部分循环依赖是日志输出是：
 - 开始安装Yum依赖...
 - numactl安装成功
@@ -200,18 +200,18 @@ dependency:</br>
 
 5. 重新部署arkcontrol即可。
 
-### 录入主机安装依赖包冲突,例如percona-xtrabackup-24-2.4.9-1.el6.x86_64.rpm
+### 23. 录入主机安装依赖包冲突,例如percona-xtrabackup-24-2.4.9-1.el6.x86_64.rpm
 1. 卸载已装版本： yum -y  remove  percona-xtrabackup  使用table键自动补齐，例如为 yum -y  remove  percona-xtrabackup-24.x86_64
 2. 重新录入或手动安装 rpm -ivh --force %/agent_deploy/package/centos7/rpm/percona-xtrabackup-24-2.4.9-1.el6.x86_64.rpm
 
-### Arkcontrol 巡检没有数据
+### 24. Arkcontrol 巡检没有数据
 查看 arkmate.ark_inspection 中有没有数据
 1. 如果没有
 可能是因为新录入机器上MySQL实例没有对agent授权(使用配置库中arkmate.init_mate_conf中的agent_user授权  grant all privileges on *.* to 'agent_user的user'@'%' identified by 'agent_pass的密码' with grant option;)授权后一般要等到第二天才会有数据,巡检间隔为24h, 也可以修改arkmate.agent_common_config中name为inspection行的config列,其中interval为间隔秒数
 2. 如果有数据
 查看web服务里的Arkcontrol/acme-server/acme_server.log日志查看具体原因,很可能是sql_mode需要去掉only_full_group_by
 
-### 安装arkit插件出错ERROR 1126 (HY000): Can't open shared library '/usr/lib64/mysql/plugin/arkit.so
+### 25. 安装arkit插件出错ERROR 1126 (HY000): Can't open shared library '/usr/lib64/mysql/plugin/arkit.so
 arkit 是基于MySQL5.7.20编译生成,因此必须安装在MySQL5.7.20中,升级配置库为MySQL5.7.20即可:
 1. 登陆配置库查看basedir后,关闭配置库
 ```
