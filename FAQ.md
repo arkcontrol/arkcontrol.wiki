@@ -7,7 +7,29 @@
 ### 尽量使用Chrome浏览器
 目前前端开发测试仅在Chrome上进行，不保证兼容所有浏览器
 
-### arkit支持审核阿里云的rds时，需要修改三张表的ip字段，sql语句如下：
+### (important) v1.4.0-beta版本，由于配置库中缺失slowlog_comment数据库，影响慢查询功能
+
+对于新安装的v1.4.0-beta版本，可能Arkcontrol的配置数据库中，缺失slowlog_comment数据库，导致慢查询功能受到影响。具体修复方式如下：
+
+```
+create database slowlog_comment;
+use slowlog_comment;
+CREATE TABLE `checksum_comment` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '自增ID',
+  `checksum` bigint(20) unsigned NOT NULL,
+  `sample` text NOT NULL,
+  `cluster_name` varchar(64) NOT NULL DEFAULT '' COMMENT '集群名称',
+  `instance_name` varchar(64) NOT NULL DEFAULT '' COMMENT '实例名称',
+  `comments` text NOT NULL COMMENT '评论信息',
+  `reviewed_by` varchar(64) DEFAULT NULL,
+  `status` tinyint(4) NOT NULL DEFAULT '1' COMMENT '评论状态 1 待分析 2 分析中 3 待上线 4 已上线 5 重分析 6 已解决',
+  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '插入时间',
+  `update_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+### (important) v1.4.0-beta版本的出现问题，arkit支持审核阿里云的rds时，需要修改三张表的ip字段，sql语句如下：
 ```
 alter table arkit.arkit_check_order change column ip ip varchar(300) not null default '';
 alter table arkit.arkit_record change column ip ip varchar(300) not null default '';
