@@ -106,7 +106,7 @@ mysql> shutdown;
 ```
 #### 启动
 
-1. 启动配置库_**(端口根据用户设置调整)**_
+1. 启动配置库**(端口根据用户设置调整)**
 ```
 # 在用户安装Arkcontrol的目录下执行(或者补充路径)
 nohup Arkcontrol/software/mysql/arkdb/3306/private/bin/mysqld_safe --defaults-file=Arkcontrol/software/mysql/arkdb/3306/etc/my.cnf &
@@ -236,7 +236,7 @@ rpm -ivh Arkcontrol/package/agent_deploy/package/centos7/rpm/ark-mysql57-5.7.20-
 ```
 cp -fr /opt/ark/arkdb/cellar/mysql57 basedir(例如/data/ark/arkdb/multi/3306/private/)
 ```
-4. 启动mysql(根据实例端口调整路径)
+4. 启动mysql**(根据实例端口调整路径)**
 ```
 nohup arkdb/3306/private/bin/mysqld_safe --defaults-file=arkdb/3306/etc/my.cnf &
 ```
