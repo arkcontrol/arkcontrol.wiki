@@ -89,10 +89,10 @@ kill -9  acme-server的PID
 #进入 arkcontrol 目录(解压arkcontrol.tar.gz的目录)下
 ./nginx-1.8.0/nginx_conf/sbin/nginx -p ./nginx-1.8.0/nginx_conf/ -s stop
 ```
-3. 停止配置库(端口根据用户设置调整)
+3. 停止配置库
 ```
-sudo /etc/init.d/mysql.server -P 3306 stop  # pre 1.4.0
-sudo /etc/init.d/arkcontrol/mysql.server -P 3306 stop  # 1.4.0 and after
+登陆配置库执行
+mysql> shutdown;
 ```
 4. 停止ES
 ```
@@ -108,8 +108,10 @@ sudo /etc/init.d/arkcontrol/mysql.server -P 3306 stop  # 1.4.0 and after
 
 1. 启动配置库(端口根据用户设置调整)
 ```
-sudo /etc/init.d/mysql.server -P 3306 start # pre 1.4.0
-sudo /etc/init.d/arkcontrol/mysql.server -P 3306 start  # 1.4.0 and after
+# 在用户安装Arkcontrol的目录下执行(或者补充路径)
+nohup Arkcontrol/software/mysql/arkdb/3306/private/bin/mysqld_safe --defaults-file=Arkcontrol/software/mysql/arkdb/3306/etc/my.cnf &
+# 旧版本如果配置库实例不在Arkcontrol下,则安装在用户设置的agent安装路径下
+# 根据配置情况调整目录即可
 ```
 2. 启动acme-server
 
