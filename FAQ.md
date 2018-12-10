@@ -126,7 +126,9 @@ nohup Arkcontrol/software/mysql/arkdb/3306/private/bin/mysqld_safe --defaults-fi
 ```
 4. 启动ES
 ```
-# 到配置的Agent安装路径下的elasticsearch/es-5.6.9,执行
+# 先切换到ark用户(es不能用root启动)
+su ark
+# 到配置的Agent安装路径下的elasticsearch/es-5.6.9,执行 
 ./start.sh 
 ```
 5. 启动grafana
