@@ -91,7 +91,8 @@ kill -9  acme-server的PID
 ```
 3. 停止配置库(端口根据用户设置调整)
 ```
-sudo /etc/init.d/mysql.server -P 3306 stop
+sudo /etc/init.d/mysql.server -P 3306 stop  # pre 1.4.0
+sudo /etc/init.d/arkcontrol/mysql.server -P 3306 stop  # 1.4.0 and after
 ```
 4. 停止ES
 ```
@@ -107,7 +108,8 @@ sudo /etc/init.d/mysql.server -P 3306 stop
 
 1. 启动配置库(端口根据用户设置调整)
 ```
-sudo /etc/init.d/mysql.server -P 3306 start
+sudo /etc/init.d/mysql.server -P 3306 start # pre 1.4.0
+sudo /etc/init.d/arkcontrol/mysql.server -P 3306 start  # 1.4.0 and after
 ```
 2. 启动acme-server
 
