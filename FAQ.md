@@ -106,7 +106,7 @@ mysql> shutdown;
 ```
 #### 启动
 
-1. 启动配置库(端口根据用户设置调整)
+1. 启动配置库(<font color=red> 端口根据用户设置调整</font>)
 ```
 # 在用户安装Arkcontrol的目录下执行(或者补充路径)
 nohup Arkcontrol/software/mysql/arkdb/3306/private/bin/mysqld_safe --defaults-file=Arkcontrol/software/mysql/arkdb/3306/etc/my.cnf &
