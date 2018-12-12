@@ -76,8 +76,9 @@ init system properties failed, exit status 255, source="es/step.go:41"
 yum install -y libaio.so.1
 
 ### 14. (important)Arkcontrol手动关闭和启动
+1.4.0版本及以后在Arkcontrol/bin有对应的起/停脚本,执行即可
+之前版本需要手动执行
 #### 关闭:
-
 1. 关闭 acme-server
 ```
 ps -ef | grep acme-server
