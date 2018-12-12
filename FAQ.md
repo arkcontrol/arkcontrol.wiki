@@ -220,7 +220,7 @@ dependency:</br>
 2. 如果有数据
 查看web服务里的Arkcontrol/acme-server/acme_server.log日志查看具体原因,很可能是sql_mode需要去掉only_full_group_by
 
-### 25. 安装arkit插件出错ERROR 1126 (HY000): Can't open shared library '/usr/lib64/mysql/plugin/arkit.so
+### 25. 安装arkit插件出错ERROR 1126 (HY000): Can't open shared library '/usr/lib64/mysql/plugin/arkit.so,undefined symbol: _Z21my_aes_crypt_free_ctxP15MyEncryptionCTX)
 arkit 是基于MySQL5.7.20编译生成,因此必须安装在MySQL5.7.20中,升级配置库为MySQL5.7.20即可:
 1. 登陆配置库查看basedir后,关闭配置库
 ```
