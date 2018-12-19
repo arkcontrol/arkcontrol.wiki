@@ -4,7 +4,7 @@
 ### 1.准备ES集群
 确认新集群已启动，并获取集群配置信息，主要是：ip，port。若ES开启了认证，还需要用户名和密码
 
-### 2.Grafana服务
+### 2.确认Grafana服务
 确认grafana服务启动，并获取配置信息：ip/port/username/passwd(同上)
 
 ### 3.执行初始化脚本
