@@ -22,6 +22,7 @@
   -grafana_passwd=选填
 ```
 为了保险起见，可以先将grafana中的dashboard和datasource删除，避免更新时发生冲突。
+*默认安装的grafana账号密码为: admin/admin*
 
 **验证**
 
@@ -36,6 +37,8 @@ curl ip:port/_cat/indices?v
 ```
 - 检测grafana中datasource是否存在，两项：machine_monitor / mysql_monitor
 - 检测grafana中dashboard是否创建成功：home面板中，查看mysqlinfo/hostinfo/galera是否创建成功
+
+*note:因为es写入数据时，如果索引不存在时会自动创建，这有可能会导致索引先于模板创建，导致索引格式不正确，此时grafana图表会报错，显示数据格式不对。当出现es中有数据，但是grafana无法出图时，在确保索引模板创建成功的前提下，删除索引，再等待自动创建即可*
 
 ### 4.修改Arkcontrol配置库
 
