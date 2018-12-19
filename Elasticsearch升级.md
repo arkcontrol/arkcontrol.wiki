@@ -24,9 +24,15 @@
 为了保险起见，可以先将grafana中的dashboard和datasource删除，避免更新时发生冲突。
 
 **验证**
-grafana中检测datasource是否存在，两项：machine_monitor / mysql_monitor
-grafana中检测dashboard是否创建成功：home面板中，查看mysqlinfo/hostinfo/galera是否创建成功
-检测索引是否创建
+
+- grafana中检测datasource是否存在，两项：machine_monitor / mysql_monitor
+- grafana中检测dashboard是否创建成功：home面板中，查看mysqlinfo/hostinfo/galera是否创建成功
+- 检测es中索引模板是否创建：
+```
+curl ip:port/_template/ark_monitor-machine?pretty
+curl ip:port/_template/ark_monitor-mysql?pretty
+```
+- 检测索引是否创建,存在ark-monitor-mysql-* / ark-monitor-machine-* 即创建成功
 ```
 curl ip:port/_cat/indices?v
 ```
@@ -38,8 +44,9 @@ curl ip:port/_cat/indices?v
 use arkmate;
 select * from agent_common_config where name = 'monitor'\G
 ```
-然后将对应的config字段的es配置修改为指定的集群即可。
-观察Grafana中图表是否正常展示。
+然后将对应的config字段的es配置修改为指定的集群即可
 
-若有疑问，青提issue或在群里咨询
+修改后观察Grafana中图表是否正常展示
+
+若有疑问，请提issue或在群里咨询
 
