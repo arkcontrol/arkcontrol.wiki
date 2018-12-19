@@ -25,8 +25,6 @@
 
 **验证**
 
-- grafana中检测datasource是否存在，两项：machine_monitor / mysql_monitor
-- grafana中检测dashboard是否创建成功：home面板中，查看mysqlinfo/hostinfo/galera是否创建成功
 - 检测es中索引模板是否创建：
 ```
 curl ip:port/_template/ark_monitor-machine?pretty
@@ -36,6 +34,8 @@ curl ip:port/_template/ark_monitor-mysql?pretty
 ```
 curl ip:port/_cat/indices?v
 ```
+- 检测grafana中datasource是否存在，两项：machine_monitor / mysql_monitor
+- 检测grafana中dashboard是否创建成功：home面板中，查看mysqlinfo/hostinfo/galera是否创建成功
 
 ### 4.修改Arkcontrol配置库
 
