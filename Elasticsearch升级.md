@@ -8,8 +8,19 @@
 确认grafana服务启动，并获取配置信息：ip/port/username/passwd(同上)
 
 ### 3.执行初始化脚本
-下载初始化脚本，执行脚本
-
+[下载](http://mirror.cloud-ark.com/public_package/arkcontrol/update_es/es_update_to_6.X.tar.gz)升级包
+解压执行：
+```
+./init_monitor \
+  -es_ip= \     
+  -es_httpport= \
+  -es_user= \   选填
+  -es_passwd= \  选填
+  -grafana_ip= \
+  -grafana_port= \
+  -grafana_user= \  选填
+  -grafana_passwd=  选填
+```
 为了保险起见，可以先将grafana中的dashboard和datasource删除，避免更新时发生冲突。
 ```
 检测索引是否创建
@@ -17,10 +28,14 @@ curl ip:port/_cat/indices?v
 ```
 
 ### 4.修改Arkcontrol配置库
-```
+
 登陆Arkcontrol配置库
+```
 use arkmate;
 select * from agent_common_config where name = 'monitor'\G
-然后将对应的config字段的es配置修改为指定的集群即可。
 ```
+然后将对应的config字段的es配置修改为指定的集群即可。
+观察Grafana中图表是否正常展示。
+
+若有疑问，青提issue或在群里咨询
 
