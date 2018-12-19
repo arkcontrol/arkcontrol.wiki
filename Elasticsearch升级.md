@@ -22,7 +22,8 @@
   -grafana_passwd=选填
 ```
 为了保险起见，可以先将grafana中的dashboard和datasource删除，避免更新时发生冲突。
-*验证*
+
+**验证**
 grafana中检测datasource是否存在，两项：machine_monitor / mysql_monitor
 grafana中检测dashboard是否创建成功：home面板中，查看mysqlinfo/hostinfo/galera是否创建成功
 检测索引是否创建
