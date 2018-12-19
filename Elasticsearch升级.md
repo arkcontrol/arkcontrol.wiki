@@ -12,14 +12,14 @@
 解压执行：
 ```
 ./init_monitor \
-  -es_ip= \     
+  -es_ip= \
   -es_httpport= \
-  -es_user= \   选填
-  -es_passwd= \  选填
+  -es_user=选填 \
+  -es_passwd=选填 \
   -grafana_ip= \
   -grafana_port= \
-  -grafana_user= \  选填
-  -grafana_passwd=  选填
+  -grafana_user=选填 \
+  -grafana_passwd=选填
 ```
 为了保险起见，可以先将grafana中的dashboard和datasource删除，避免更新时发生冲突。
 ```
