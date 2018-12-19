@@ -22,6 +22,7 @@
   -grafana_passwd=选填
 ```
 为了保险起见，可以先将grafana中的dashboard和datasource删除，避免更新时发生冲突。
+
 *默认安装的grafana账号密码为: admin/admin*
 
 **验证**
