@@ -65,6 +65,10 @@ root或者其他免密sudo的账号都可以
 
 ### 11. 主机录入时遇到创建路径失败的问题
 确保录入的ssh用户具有免密的sudo权限
+```
+${user}        ALL=(ALL)       NOPASSWD: ALL
+```
+备注：${user} 其中的user是录入时，填入的SSH用户名称。
 
 修改下  /etc/sudoers 文件,注释掉 Defaults requiretty 这行即可
 
