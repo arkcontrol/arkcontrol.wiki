@@ -1,6 +1,6 @@
 # Arkcontrol产品
 
-[支持的OS](###支持的OS）
+[支持的OS](#支持的OS）
 
 ### 支持的OS
 - Centos6.X
