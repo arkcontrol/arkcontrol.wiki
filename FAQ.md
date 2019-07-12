@@ -1,10 +1,12 @@
 # Arkcontrol产品
 
+[支持的OS]（### 支持的OS）
+
 ### 支持的OS
 - Centos6.X
 - Centos7.X
 
-### 1. 尽量使用Chrome浏览器
+### 1. 尽量使用Chrome浏览器``````
 目前前端开发测试仅在Chrome上进行，不保证兼容所有浏览器
 
 ### 2. (important) v1.4.0-beta版本，由于配置库中缺失slowlog_comment数据库，影响慢查询功能
