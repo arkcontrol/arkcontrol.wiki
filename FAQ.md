@@ -2,7 +2,7 @@
 
 [支持的OS](#支持的OS）
 
-### 支持的OS
+# 支持的OS
 - Centos6.X
 - Centos7.X
 
