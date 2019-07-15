@@ -1,7 +1,7 @@
 # Release Notes 
 
-## v1.4.0-beta-community
-[arkcontrol_v1.4.0-rc-community.tar.gz](http://mirror.cloud-ark.com/public_package/arkcontrol/v1.4.0-community/arkcontrol-v1.4.0-beta-community-linux-x86_64.tar.gz)
+## v1.4.1-beta-community
+[arkcontrol_v1.4.1-rc-community.tar.gz](http://mirror.cloud-ark.com/public_package/arkcontrol/v1.4.1/arkcontrol-v1.4.1-beta-community-linux-x86_64.tar.gz)
 
 ### SQL管控
 - 支持语法检查
