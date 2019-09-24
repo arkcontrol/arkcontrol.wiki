@@ -66,6 +66,17 @@ ${user}        ALL=(ALL)       NOPASSWD: ALL
 
 修改下  /etc/sudoers 文件,注释掉 Defaults requiretty 这行即可
 
+### 主机录入,agent启动失败问题
+到要录入的目标机器执行
+```
+//查看screen列表是否有agent_screen
+screen -ls
+//进入screen
+screen -r agent_screen
+查看是否有错误信息
+ctrl+A+D 退出screen即可
+```
+
 ### init system properties failed
 init system properties failed, exit status 255, source="es/step.go:41"
 在download/monitor/conf/ini_sys_properties.sh 手动执行以下这个sh，查看shell的输出结果，一般会提示unkown key，是因为文件（/etc/sysctl.conf）之前就存在脏数据，将不正确的key注释掉即可。
